@@ -1,0 +1,44 @@
+@import './style.css';
+@import './header.css';
+
+.hero {
+  grid-column: 1 / 4;
+  background: var(--solar-flare);
+  width: 100%;
+  padding: 73px 0;
+
+  .hero-content {
+    max-width: 1200px;
+    margin-inline: auto;
+
+    .eyebrow {
+      margin: 0 0 11px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-transform: uppercase;
+      font-family: var(--mono-font);
+      font-size: 0.8rem;
+
+      .signal-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--ion-lime);
+        box-shadow: 0 0 0 3px rgba(23, 47, 44, 0.18);
+      }
+    }
+
+    h1 {
+      font-size: clamp(42px, 5.2vw, 60px);
+
+      span {
+        color: var(--lunar-paper);
+      }
+    }
+  }
+}
+
+.spacer {
+  height: 200vh;
+}

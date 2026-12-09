@@ -1,0 +1,33 @@
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--lunar-paper);
+  width: 100%;
+
+  .header-container {
+    width: 100%;
+    max-width: 1600px;
+    box-sizing: border-box;
+    margin-inline: auto;
+    height: 82px;
+    padding: 0 7.1%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--moon-dust);
+
+    .logo {
+      display: flex;
+      align-items: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: uppercase;
+
+      .logo-dot {
+        color: var(--solar-flare);
+      }
+    }
+  }
+}

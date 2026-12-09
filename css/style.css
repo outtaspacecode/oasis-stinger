@@ -1,0 +1,68 @@
+:root {
+  --deep-orbit: #172f2c;
+  --lagoon-ink: #254943;
+  --aurora-jade: #379277;
+  --ion-lime: #c6e871;
+  --solar-flare: #e86643;
+  --red-shift: #c64e34;
+  --dim-radar: #737c70;
+  --moonstone: #969b8e;
+  --moon-dust: #d5d3c4;
+  --lunar-paper: #f0eedc;
+  --star-card: #f7f5e9;
+  --black-hole: #242426;
+  --starlight: #fcfbf6;
+
+  --mono-font: 'DM Mono', monospace;
+  --sans-font: 'Space Grotesk', sans-serif;
+
+  font-size: 16px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--lunar-paper);
+  min-width: 320px;
+}
+
+body {
+  margin: 0;
+  color: var(--deep-orbit);
+  font-family: var(--sans-font);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-shell {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1600px)
+    minmax(0, 1fr);
+}
+
+main {
+  display: contents;
+}
+
+.page-content {
+  grid-column: 2 !important;
+}
+
+.hidden {
+  display: none !important;
+}
