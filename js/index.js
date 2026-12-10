@@ -15,36 +15,13 @@ async function loadAPOD() {
   id.textContent = `no. ${data.post_id}`;
   date.innerHTML = `Oasis <span>${data.date}</span>`;
 
-  if (data.media_type === 'image') {
-    const img = document.createElement('img');
+  const img = document.createElement('img');
+  const src = data.hdurl.split('?')[0] + '?w=840&h=840&fit=clip';
+  console.log(src);
+  img.src = src;
+  img.alt = data.title || 'NASA astronomy image';
 
-    img.src = data.hdurl || data.url;
-    img.alt = data.title || 'NASA astronomy image';
-
-    media.appendChild(img);
-  } else if (data.media_type === 'video') {
-    const parser = new DOMParser();
-
-    const doc = parser.parseFromString(data.basic_html || '', 'text/html');
-
-    const videoEl = doc.querySelector('video');
-
-    const videoUrl =
-      videoEl?.querySelector('source')?.getAttribute('src') ||
-      videoEl?.getAttribute('src');
-
-    const video = document.createElement('video');
-
-    video.src = new URL(videoUrl, data.url).href;
-    video.autoplay = true;
-    video.muted = true;
-    video.loop = true;
-    video.playsInline = true;
-    video.disablePictureInPicture = true;
-
-    media.appendChild(video);
-    video.play();
-  }
+  media.appendChild(img);
 }
 
 loadAPOD();
