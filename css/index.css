@@ -150,6 +150,59 @@
   }
 }
 
-.spacer {
-  height: 200vh;
+.page-section {
+  max-width: 1200px;
+  margin: 40px auto 0;
+  padding: 10px 0 30px;
+  border-bottom: 1px solid var(--moon-dust);
+
+  h2 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    padding: 0 3px 22px;
+  }
+
+  .flavor-heading {
+    color: var(--solar-flare);
+    font-family: var(--mono-font);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+  }
+
+  .objective-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, 1fr);
+    grid-auto-flow: column;
+    gap: 20px;
+
+    .objective-section {
+      padding: 12px;
+      background: var(--star-card);
+      border: 1px solid var(--deep-orbit);
+      border-radius: 3px;
+      box-shadow: 4px 5px 0 var(--deep-orbit);
+      transition: transform 0.2s;
+
+      &:hover {
+        transform: translateY(-2px);
+      }
+
+      .objective-number {
+        color: var(--solar-flare);
+        font-weight: 500;
+        font-family: var(--mono-font);
+        font-size: 0.9rem;
+        border-bottom: 1px solid var(--moon-dust);
+        padding-bottom: 3px;
+        padding-left: 12px;
+      }
+
+      h3 {
+        font-size: 1.4rem;
+        text-transform: uppercase;
+        text-align: center;
+        margin: 12px 0 0;
+      }
+    }
+  }
 }
