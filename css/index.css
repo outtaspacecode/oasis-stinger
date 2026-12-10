@@ -60,17 +60,21 @@
     box-shadow: 7px 5px 0 var(--deep-orbit);
     width: min(100%, 320px);
     padding: 8px;
-    transform: rotate(2deg);
+    transform: translateX(262px);
+    rotate: 2deg;
     position: absolute;
-    right: 342px;
-    top: 177px;
+    /* right: 342px; */
+    left: 50%;
+    top: 218px;
     transition:
-      transform 0.3s ease-out,
+      scale 0.3s ease-out,
+      rotate 0.3s ease-out,
       box-shadow 0.2s ease-out;
 
     &:hover {
-      transform: scale(1.01) rotate(1deg);
       box-shadow: 9px 8px 0 var(--deep-orbit);
+      scale: 1.01;
+      rotate: 1deg;
     }
 
     .apod-border {
