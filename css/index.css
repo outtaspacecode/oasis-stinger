@@ -5,10 +5,10 @@
   grid-column: 1 / 4;
   background: var(--solar-flare);
   width: 100%;
-  padding: 73px 0;
+  padding: 73px 0 17px;
 
   .hero-content {
-    max-width: 1200px;
+    max-width: 720px;
     margin-inline: auto;
 
     .eyebrow {
@@ -31,10 +31,25 @@
 
     h1 {
       font-size: clamp(42px, 5.2vw, 60px);
+      text-transform: uppercase;
+      text-align: center;
 
       span {
         color: var(--lunar-paper);
       }
+    }
+
+    .hero-text {
+      line-height: 1.6;
+      /* text-align: justify; */
+      margin: 22px 42px 57px;
+      width: 572px;
+    }
+
+    .est-date {
+      text-transform: uppercase;
+      text-align: center;
+      font-size: 0.8rem;
     }
   }
 
@@ -42,37 +57,91 @@
     background-color: var(--star-card);
     border: 1px solid var(--deep-orbit);
     border-radius: 3px;
-    box-shadow: 5px 6px 0 var(--deep-orbit);
-    width: 400px;
-    height: 450px;
-    padding: 16px 16px 10px;
-    /* transform: rotate(2deg); */
+    box-shadow: 7px 5px 0 var(--deep-orbit);
+    width: min(100%, 320px);
+    padding: 8px;
+    transform: rotate(2deg);
     position: absolute;
-    right: 50px;
-    transition: transform 0.3s ease-out;
+    right: 342px;
+    top: 177px;
+    transition:
+      transform 0.3s ease-out,
+      box-shadow 0.2s ease-out;
 
     &:hover {
       transform: scale(1.01) rotate(1deg);
+      box-shadow: 9px 8px 0 var(--deep-orbit);
     }
 
-    .apod-media {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      overflow: hidden;
-      background-color: var(--deep-orbit);
+    .apod-border {
+      border: 1px solid var(--moon-dust);
+      padding: 8px;
 
-      img,
-      video {
-        width: 100%;
-        height: 100%;
-        display: block;
-        object-fit: cover;
-        border: none;
+      .top-caption {
+        border-bottom: 1px solid var(--moon-dust);
+        padding-bottom: 6px;
+        margin-bottom: 8px;
+
+        p {
+          font-size: 0.8rem;
+          color: var(--dim-radar);
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          text-transform: uppercase;
+
+          span {
+            font-family: var(--mono-font);
+            color: var(--solar-flare);
+          }
+        }
       }
-    }
 
-    .apod-title {
-      margin-top: 10px;
+      .apod-media {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        overflow: hidden;
+        background-color: var(--deep-orbit);
+
+        img,
+        video {
+          width: 100%;
+          height: 100%;
+          display: block;
+          object-fit: cover;
+          border: none;
+        }
+      }
+
+      .apod-title {
+        margin-top: 10px;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 1.1rem;
+        gap: 20px;
+
+        span {
+          font-size: 1.4rem;
+        }
+
+        &:hover {
+          color: var(--dim-radar);
+        }
+      }
+
+      .apod-date {
+        color: var(--dim-radar);
+        font-size: 0.8rem;
+        padding-top: 8px;
+        margin-top: 8px;
+        border-top: 1px solid var(--moon-dust);
+        text-transform: uppercase;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
     }
   }
 }

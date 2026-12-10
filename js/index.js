@@ -7,8 +7,13 @@ async function loadAPOD() {
 
   const media = document.getElementById('apod-media');
   const title = document.getElementById('apod-title');
+  const id = document.getElementById('apod-id');
+  const date = document.getElementById('apod-date');
 
-  title.textContent = data.title;
+  title.innerHTML = `${data.title}<span>↗</span>`;
+  title.href = data.permalink;
+  id.textContent = `no. ${data.post_id}`;
+  date.innerHTML = `Oasis <span>${data.date}</span>`;
 
   if (data.media_type === 'image') {
     const img = document.createElement('img');
