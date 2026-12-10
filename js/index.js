@@ -1,21 +1,45 @@
-import { loadHeaderFooter, getAsJson } from './util.js';
+import { loadHeaderFooter, getAPOD } from './util.js';
 
 loadHeaderFooter();
 
-let images = {
-  id: 'PIA18033',
-  name: 'Earth',
-  date: '2012-01-30',
-  center: 'JPL',
-  keyword: 'Blue Marble',
-};
-try {
-  images = await getAsJson('/images.json');
-} catch (error) {
-  console.error(error);
+async function loadAPOD() {
+  const data = await getAPOD();
+
+  const media = document.getElementById('apod-media');
+  const title = document.getElementById('apod-title');
+
+  title.textContent = data.title;
+
+  if (data.media_type === 'image') {
+    const img = document.createElement('img');
+
+    img.src = data.hdurl || data.url;
+    img.alt = data.title || 'NASA astronomy image';
+
+    media.appendChild(img);
+  } else if (data.media_type === 'video') {
+    const parser = new DOMParser();
+
+    const doc = parser.parseFromString(data.basic_html || '', 'text/html');
+
+    const videoEl = doc.querySelector('video');
+
+    const videoUrl =
+      videoEl?.querySelector('source')?.getAttribute('src') ||
+      videoEl?.getAttribute('src');
+
+    const video = document.createElement('video');
+
+    video.src = new URL(videoUrl, data.url).href;
+    video.autoplay = true;
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.disablePictureInPicture = true;
+
+    media.appendChild(video);
+    video.play();
+  }
 }
 
-const id = images[Math.floor(Math.random() * images.length)].id;
-const src = `https://images-assets.nasa.gov/image/${id}/${id}~small.jpg`;
-
-document.querySelector('img').src = src;
+loadAPOD();

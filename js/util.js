@@ -35,3 +35,19 @@ export async function loadHeaderFooter() {
 
   document.body.insertAdjacentHTML('afterbegin', header);
 }
+
+export async function getAPOD() {
+  try {
+    const response = await fetch(
+      'https://science.nasa.gov/wp-json/wp/v2/apod-basic',
+    );
+
+    if (!response.ok) {
+      throw new Error("Could not load NASA's APOD");
+    }
+
+    return (await response.json())[0];
+  } catch (error) {
+    console.error(error);
+  }
+}
