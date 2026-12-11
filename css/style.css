@@ -49,6 +49,7 @@ a {
 
 .site-shell {
   display: grid;
+  min-height: calc(100vh - 82px - 72px);
   grid-template-columns:
     minmax(0, 1fr)
     minmax(0, 1600px)

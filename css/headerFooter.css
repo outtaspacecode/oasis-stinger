@@ -31,3 +31,29 @@ header {
     }
   }
 }
+
+footer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  height: 72px;
+  background: var(--deep-orbit);
+  color: var(--lunar-paper);
+
+  p {
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+
+    &:not(#copyright) {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--solar-flare);
+    }
+
+    &#copyright {
+      font-size: 0.8rem;
+    }
+  }
+}

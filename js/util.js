@@ -27,13 +27,25 @@ export async function loadHeaderFooter() {
       </nav>
     </header>
   `;
+
+  let footer = `
+    <footer>
+      <p>End of transmission</p>
+      <p id="copyright">&copy; Oasis</p>
+    </footer>
+  `;
+
   try {
     header = await getAsText('/partials/header.html');
+    footer = await getAsText('/partials/footer.html');
   } catch (error) {
     console.error(error);
   }
 
   document.body.insertAdjacentHTML('afterbegin', header);
+  document.body.insertAdjacentHTML('beforeend', footer);
+  document.getElementById('copyright').innerHTML =
+    `&copy; ${new Date().getFullYear()} Oasis`;
 }
 
 export async function getAPOD() {

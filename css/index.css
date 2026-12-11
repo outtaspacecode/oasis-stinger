@@ -1,5 +1,5 @@
 @import './style.css';
-@import './header.css';
+@import './headerFooter.css';
 
 .hero {
   grid-column: 1 / 4;
@@ -154,7 +154,10 @@
   max-width: 1200px;
   margin: 40px auto 0;
   padding: 10px 0 30px;
-  border-bottom: 1px solid var(--moon-dust);
+
+  &:not(:last-child) {
+    border-bottom: 1px solid var(--moon-dust);
+  }
 
   h2 {
     font-size: 1.8rem;
