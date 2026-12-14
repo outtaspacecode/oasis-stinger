@@ -13,7 +13,7 @@ async function loadAPOD() {
   title.innerHTML = `${data.title}<span>↗</span>`;
   title.href = data.permalink;
   id.textContent = `no. ${data.post_id}`;
-  date.innerHTML = `Oasis <span>${data.date}</span>`;
+  date.innerHTML = `&copy; Oasis TCG <span>${data.date}</span>`;
 
   const img = document.createElement('img');
   const src = data.hdurl.split('?')[0] + '?w=840&h=840&fit=clip';

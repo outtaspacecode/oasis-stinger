@@ -41,16 +41,55 @@
 
     .hero-text {
       line-height: 1.6;
-      /* text-align: justify; */
       margin: 22px 42px 57px;
       width: 572px;
+    }
+
+    .coming-soon-container {
+      background: var(--ion-lime);
+      width: 85px;
+      height: 85px;
+      border-radius: 50%;
+      border: 1px solid var(--deep-orbit);
+      position: absolute;
+      left: 50%;
+      transform: translate(-233px, -47px) rotate(-8deg);
+
+      .ring-detail {
+        border-radius: 50%;
+        aspect-ratio: 1 / 1;
+        margin: 5px;
+        box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        p {
+          text-transform: uppercase;
+          text-align: center;
+          font-weight: 500;
+          font-family: var(--mono-font);
+        }
+      }
     }
 
     .est-date {
       text-transform: uppercase;
       text-align: center;
       font-size: 0.8rem;
+      font-weight: 600;
+      margin: 0 0 15px;
     }
+  }
+
+  .hero-spark {
+    color: var(--ion-lime);
+    font-size: 2.3rem;
+    position: absolute;
+    top: 244px;
+    left: 50%;
+    pointer-events: none;
+    animation: spin 10s linear infinite;
   }
 
   .apod-container {
@@ -63,7 +102,6 @@
     transform: translateX(262px);
     rotate: 2deg;
     position: absolute;
-    /* right: 342px; */
     left: 50%;
     top: 218px;
     transition:
@@ -207,5 +245,14 @@
         margin: 12px 0 0;
       }
     }
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: translateX(-422px) rotate(0deg);
+  }
+  to {
+    transform: translateX(-422px) rotate(360deg);
   }
 }
