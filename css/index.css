@@ -288,14 +288,14 @@
 
       .hero-text {
         width: 80%;
-        margin: 40px auto 80px;
+        margin: 40px auto 50px;
       }
 
       .coming-soon-container {
         width: 70px;
         height: 70px;
         font-size: 0.7rem;
-        transform: translate(92px, -84px) rotate(8deg);
+        transform: translate(92px, -74px) rotate(8deg);
       }
 
       .est-date {
