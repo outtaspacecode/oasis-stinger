@@ -10,7 +10,7 @@ async function loadAPOD() {
   const id = document.getElementById('apod-id');
   const date = document.getElementById('apod-date');
 
-  title.innerHTML = `${data.title}<span>↗</span>`;
+  title.innerHTML = `${data.title}<span>&nearr;&#xfe0e;</span>`;
   title.href = data.permalink;
   id.textContent = `no. ${data.post_id}`;
   date.innerHTML = `&copy; Oasis TCG <span>${data.date}</span>`;

@@ -166,6 +166,10 @@
 
         span {
           font-size: 1.4rem;
+
+          &:last-of-type {
+            font-size: 0.8rem;
+          }
         }
 
         &:hover {
